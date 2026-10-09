@@ -1,0 +1,17 @@
+<section class="login-shell">
+  <div class="login-card">
+    <h2>Connexion</h2>
+    <p>Accédez à votre espace client PAMM.</p>
+    <form (ngSubmit)="login()">
+      <label>
+        Nom d'utilisateur
+        <input type="text" [(ngModel)]="username" name="username" />
+      </label>
+      <label>
+        Mot de passe
+        <input type="password" [(ngModel)]="password" name="password" />
+      </label>
+      <button type="submit" class="btn-primary">Se connecter</button>
+    </form>
+  </div>
+</section>

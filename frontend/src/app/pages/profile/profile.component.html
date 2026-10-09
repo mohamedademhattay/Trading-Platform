@@ -1,0 +1,64 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div>
+        <span class="profile-badge">Profil Client</span>
+        <h1>{{ client.name }}</h1>
+        <p>{{ client.email }}</p>
+      </div>
+      <div class="balance-box">
+        <span>Solde du compte</span>
+        <strong>{{ formattedBalance }} €</strong>
+      </div>
+    </div>
+
+    <div class="account-info">
+      <div>
+        <span>ID du compte</span>
+        <strong>{{ client.accountId }}</strong>
+      </div>
+      <div>
+        <span>Statut</span>
+        <strong>Actif</strong>
+      </div>
+    </div>
+
+    <div class="deposit-section">
+      <div class="deposit-header">
+        <h2>Recharger le compte</h2>
+        <p>Effectuez un dépôt Binance en envoyant des fonds à notre adresse officielle, puis entrez le TxID.</p>
+      </div>
+
+      <form class="deposit-form" (ngSubmit)="deposit()">
+        <div class="input-group">
+          <label>Montant (€)</label>
+          <input type="number" [(ngModel)]="depositAmount" name="depositAmount" min="100" />
+        </div>
+
+        <div class="input-group">
+          <label>Réseau Binance</label>
+          <select [(ngModel)]="binanceNetwork" name="binanceNetwork">
+            <option value="BEP20">BEP20</option>
+            <option value="ERC20">ERC20</option>
+            <option value="TRC20">TRC20</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>TxID Binance</label>
+          <input type="text" [(ngModel)]="binanceTxId" name="binanceTxId" placeholder="Ex: 3f2a..." />
+        </div>
+
+        <div class="deposit-note">
+          <p>Minimum de dépôt : <strong>100 €</strong>. Envoyez votre dépôt sur notre adresse Binance officielle avant de valider.</p>
+        </div>
+
+        <button type="submit" class="deposit-button">Charger mon compte</button>
+      </form>
+
+      <div *ngIf="message" [ngClass]="messageType === 'success' ? 'toast-success' : 'toast-error'" class="message-box">
+        {{ message }}
+      </div>
+    </div>
+  </div>
+</div>

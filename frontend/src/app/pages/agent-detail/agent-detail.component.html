@@ -1,0 +1,190 @@
+<div class="agent-detail-container" *ngIf="agent">
+  <div class="agent-header-card">
+    <div class="header-content">
+      <div class="agent-badge" [ngClass]="getRiskClass()">
+        🎯 {{ agent.riskLevel }}
+      </div>
+      <h1 class="agent-title">{{ agent.name }}</h1>
+      <p class="agent-subtitle">{{ agent.subtitle }}</p>
+      <div class="specialty-tag">{{ agent.specialty }}</div>
+    </div>
+  </div>
+--corriger le barre statistique pour qu'elle soit plus visuelle et intuitive, avec des couleurs différentes pour chaque métrique et une animation de chargement lors du calcul des gains projetés.
+  <div class="stats-overview">    
+    <div class="stat-card primary">
+      <div class="stat-label">Rendement Mensuel</div>
+      <div class="stat-value">{{ agent.monthlyReturn }}%</div>
+      <div class="stat-bar">
+        <div class="stat-fill" [style.width.%]="Math.min(100, agent.monthlyReturn * 5)"></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Taux de Réussite</div>
+      <div class="stat-value">{{ agent.winRate }}%</div>
+      <div class="stat-bar">
+        <div class="stat-fill success" [style.width.%]="agent.winRate"></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Clients</div>
+      <div class="stat-value">{{ agent.clients }}</div>
+      <div class="stat-subtitle">investisseurs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">AUM</div>
+      <div class="stat-value">{{ agent.aum }}M €</div>
+      <div class="stat-subtitle">sous gestion</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="info-card">
+      <h2>📊 Informations Générales</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Spécialité</span>
+          <span class="info-value">{{ agent.specialty }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Tenure</span>
+          <span class="info-value">{{ agent.tenure }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Drawdown Max</span>
+          <span class="info-value danger">-{{ agent.maxDrawdown }}%</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Blocage</span>
+          <span class="info-value">{{ agent.lockPeriodDays }} jours</span>
+        </div>
+      </div>
+      <div class="description-box">
+        <strong>À propos :</strong> {{ agent.description }}
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h2>📈 Historique Performance</h2>
+      <p class="chart-subtitle">30 derniers mois</p>
+      <div class="chart-summary">
+        <div class="summary-item">
+          <span>Dernier mois</span>
+          <strong>{{ agent.performance[agent.performance.length - 1] }}%</strong>
+        </div>
+        <div class="summary-item">
+          <span>Moyenne</span>
+          <strong>{{ averagePerformance | number:'1.1-1' }}%</strong>
+        </div>
+        <div class="summary-item">
+          <span>Amplitude</span>
+          <strong>{{ minPerformance }}% / {{ maxPerformance }}%</strong>
+        </div>
+      </div>
+      <div class="chart-container">
+        <div *ngFor="let perf of agent.performance" class="chart-bar" [style.height.%]="Math.max(18, Math.min(100, perf))" [title]="perf + '%'"> </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="simulator-section">
+    <h2>� Simulateur d'Investissement</h2>
+    <p class="simulator-subtitle">Minimum requis : <strong>100€</strong> sur toute la plateforme</p>
+    
+    <div class="simulator-wrapper">
+      <div class="form-section">
+        <form class="simulator-form">
+          <div class="form-group">
+            <label for="amount" class="form-label">Montant à Investir</label>
+            <div class="input-wrapper">
+              <span class="currency">€</span>
+              <input
+                type="number"
+                id="amount"
+                [(ngModel)]="investmentAmount"
+                (input)="calculateGains()"
+                min="100"
+                placeholder="Entrez 100€ minimum"
+                class="amount-input"
+              >
+            </div>
+            <div class="constraints">
+              <p class="constraint-item">✓ Minimum global: <strong>100€</strong></p>
+              <p class="constraint-item">✓ Période de blocage: <strong>{{ agent.lockPeriodDays }} jours</strong></p>
+            </div>
+            <p class="validation-message error" *ngIf="investmentAmount > 0 && investmentAmount < 100">
+              ⚠️ Le montant doit être au minimum 100€
+            </p>
+            <p class="validation-message success" *ngIf="investmentAmount >= 100">
+              ✓ Montant valide pour l'investissement
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div class="projections-section" *ngIf="investmentAmount >= 100">
+        <h3>Projections Estimées</h3>
+        
+        <div class="projection-grid">
+          <div class="projection-card base">
+            <div class="card-icon">💰</div>
+            <div class="card-label">Capital</div>
+            <div class="card-value">{{ investmentAmount.toFixed(2) }}€</div>
+            <div class="card-period">Investissement</div>
+          </div>
+          
+          <div class="projection-card green">
+            <div class="card-icon">📅</div>
+            <div class="card-label">Gain Mensuel</div>
+            <div class="card-value">+{{ projectedMonthlyGain.toFixed(2) }}€</div>
+            <div class="card-period">@ {{ agent.monthlyReturn }}%/mois</div>
+          </div>
+          
+          <div class="projection-card blue">
+            <div class="card-icon">📊</div>
+            <div class="card-label">Gain Annuel</div>
+            <div class="card-value">+{{ projectedAnnualGain.toFixed(2) }}€</div>
+            <div class="card-period">En 12 mois</div>
+          </div>
+          
+          <div class="projection-card purple">
+            <div class="card-icon">🎯</div>
+            <div class="card-label">ROI</div>
+            <div class="card-value">{{ roiPercentage.toFixed(1) }}%</div>
+            <div class="card-period">Retour annuel</div>
+          </div>
+        </div>
+
+        <div class="total-box">
+          <div class="total-row">
+            <span class="total-label">Capital investit</span>
+            <span class="total-value">{{ investmentAmount.toFixed(2) }}€</span>
+          </div>
+          <div class="total-row gain">
+            <span class="total-label">+ Gains (12 mois)</span>
+            <span class="total-value">+{{ projectedAnnualGain.toFixed(2) }}€</span>
+          </div>
+          <div class="divider"></div>
+          <div class="total-row final">
+            <span class="total-label">Total après 1 an</span>
+            <span class="total-value">{{ totalWithGains.toFixed(2) }}€</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button 
+      class="invest-button" 
+      [disabled]="investmentAmount < 100"
+      (click)="investNow()"
+      [class.active]="investmentAmount >= 100"
+    >
+      <span class="button-icon">{{ investmentAmount >= 100 ? '✓' : '⚡' }}</span>
+      <span class="button-text">{{ investmentAmount >= 100 ? 'Confirmer l\'Investissement' : 'Minimum 100€ requis' }}</span>
+    </button>
+  </div>
+</div>
+
+<div class="agent-not-found" *ngIf="!agent">
+  <p>❌ Agent non trouvé</p>
+</div>

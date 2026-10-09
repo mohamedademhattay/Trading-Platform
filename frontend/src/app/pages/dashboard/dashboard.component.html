@@ -1,0 +1,21 @@
+<section class="hero">
+  <div>
+    <span class="badge medium">Marketplace des agents</span>
+    <h1 class="hero-title">Choisissez un trader PAMM adapté à votre profil de risque.</h1>
+    <p class="hero-text">Explorez les stratégies vérifiées, comparez la performance et investissez automatiquement dans un agent avec rendement proportionnel.</p>
+    <div class="cta-group">
+      <button class="btn-primary">Démarrer maintenant</button>
+      <button class="btn-secondary">Découvrir les agents</button>
+    </div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card"><h3>Rendement mensuel</h3><p>Visualisez les gains projetés pour chaque agent.</p></div>
+    <div class="feature-card"><h3>Gestion du risque</h3><p>Suivez les drawdowns, le taux de réussite et la volatilité.</p></div>
+    <div class="feature-card"><h3>Investissement fractionnel</h3><p>Investissez à partir de 1 000$ et diversifiez sur plusieurs traders.</p></div>
+    <div class="feature-card"><h3>Performance publique</h3><p>Transparence totale sur AUM, clients actifs et historique.</p></div>
+  </div>
+</section>
+
+<section class="agent-grid">
+  <app-agent-card *ngFor="let agent of agents" [agent]="agent"></app-agent-card>
+</section>

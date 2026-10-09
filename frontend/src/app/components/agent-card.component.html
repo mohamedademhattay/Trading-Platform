@@ -1,0 +1,55 @@
+<article class="agent-card">
+  <div class="agent-card-header">
+    <div class="agent-card-header-left">
+      <div class="agent-avatar">{{ agent.name[0] }}{{ agent.name.split(' ')[1]?.[0] || '' }}</div>
+      <div>
+        <p class="agent-name">{{ agent.name }}</p>
+        <p class="agent-subtitle">{{ agent.subtitle }}</p>
+      </div>
+    </div>
+    <span class="badge {{ riskClass }}">{{ agent.riskLevel }}</span>
+  </div>
+
+  <div class="agent-card-meta">
+    <div class="metric-grid">
+      <div class="metric">
+        <span>Rendement</span>
+        <strong>+{{ agent.monthlyReturn }}%</strong>
+      </div>
+      <div class="metric">
+        <span>Win rate</span>
+        <strong>{{ agent.winRate }}%</strong>
+      </div>
+      <div class="metric">
+        <span>Drawdown max</span>
+        <strong>-{{ agent.maxDrawdown }}%</strong>
+      </div>
+    </div>
+    <div class="metric-grid" style="margin-top: 16px;">
+      <div class="metric">
+        <span>Clients</span>
+        <strong>{{ agent.clients }}</strong>
+      </div>
+      <div class="metric">
+        <span>AUM</span>
+        <strong>${{ agent.aum }}M</strong>
+      </div>
+      <div class="metric">
+        <span>Tenure</span>
+        <strong>{{ agent.tenure }}</strong>
+      </div>
+    </div>
+
+    <div class="performance-graph">
+      <div *ngFor="let value of agent.performance" class="performance-bar" [style.height.%]="value"></div>
+    </div>
+  </div>
+
+  <div class="agent-card-footer">
+    <div>
+      <p class="text-sm text-slate-400">{{ agent.specialty }}</p>
+      <small>{{ agent.description }}</small>
+    </div>
+    <a [routerLink]="['/agent', agent.id]" class="invest-button">Investir</a>
+  </div>
+</article>

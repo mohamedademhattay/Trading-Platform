@@ -1,0 +1,7 @@
+.hero { display: grid; gap: 32px; padding: 32px 0; }
+.hero-title { font-size: clamp(2.8rem, 4vw, 4.4rem); margin: 0; line-height: 1.02; }
+.hero-text { max-width: 66ch; color: #cbd5e1; line-height: 1.8; margin: 18px 0; }
+.cta-group { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.features-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 24px; }
+.feature-card { padding: 26px; border-radius: 28px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 163, 184, 0.14); }
+.agent-grid { margin-top: 40px; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }

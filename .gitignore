@@ -1,0 +1,15 @@
+﻿# Dependances Node.js
+node_modules/
+frontend/node_modules/
+
+# Fichiers generes par Angular
+dist/
+frontend/dist/
+
+# Fichiers secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
