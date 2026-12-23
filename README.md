@@ -1,34 +1,47 @@
-# Trading Platform
+# Marketplace d'agents de trading (PAMM)
 
-Multi-agent PAMM trading platform avec frontend Angular 16 et backend Python FastAPI.
+Prototype full-stack qui permet de comparer des agents de trading : rendement mensuel, taux de réussite, perte maximale, encours, commission.
 
-## Démarrage local
+## Fonctionnalités
 
-### Backend
+- API REST asynchrone : liste des agents, fiche d'un agent, données de marché.
+- Interface Angular : tableau de bord et fiche détaillée de chaque agent.
+- Données d'exemple chargées par un script.
 
-```bash
-cd backend
-pip install -r requirements.txt
-python -m app.db.seed
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
+## Technologies
 
-### Frontend
+| Partie | Outils |
+|---|---|
+| Backend | Python, FastAPI, SQLAlchemy (async), asyncpg |
+| Base de données | PostgreSQL 15 |
+| Frontend | Angular 16, TypeScript |
+| Environnement | Docker Compose |
 
-```bash
-cd frontend
-npm install
-npm start
-```
-
-### Docker Compose
+## Lancer le projet
 
 ```bash
 docker compose up --build
 ```
 
+Puis, dans un autre terminal, charger les données d'exemple :
+
+```bash
+docker compose exec backend python -m app.db.seed
+```
+
+- Interface : http://localhost:4200
+- Documentation de l'API : http://localhost:8000/docs
+
 ## Structure
 
-- `backend/` : API FastAPI, modèles PAMM, DB, endpoints agents
-- `frontend/` : application Next.js App Router, page marketplace agents
-- `docker-compose.yml` : backend, frontend, Postgres, Redis
+- `backend/` : API FastAPI, modèles, accès à la base
+- `frontend/` : application Angular
+- `docs/ARCHITECTURE.md` : architecture actuelle et évolutions possibles
+
+## Limites
+
+- L'interface affiche des données d'exemple intégrées au code : elle n'est pas encore reliée à l'API.
+- Les prix de marché sont simulés.
+- La page de connexion est une maquette : l'authentification n'est pas encore développée.
+- L'investissement réel et l'allocation du capital ne sont pas gérés.
+- Redis est déclaré dans Docker Compose, mais n'est pas encore utilisé.

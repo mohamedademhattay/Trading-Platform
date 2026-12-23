@@ -1,4 +1,4 @@
-﻿# Dependances Node.js
+# Dependances Node.js
 node_modules/
 frontend/node_modules/
 
@@ -13,3 +13,8 @@ frontend/dist/
 
 # Logs
 npm-debug.log*
+
+# Caches
+.angular/
+__pycache__/
+*.pyc
